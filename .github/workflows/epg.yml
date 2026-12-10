@@ -20,7 +20,7 @@ jobs:
     timeout-minutes: 45
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.deploy1.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
 
@@ -82,7 +82,17 @@ jobs:
         with:
           path: public
 
+      # GitHub perd parfois l'artefact (« No artifacts named github-pages ») : second essai.
+      - id: deploy1
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+
+      - name: Pause avant second essai
+        if: steps.deploy1.outcome != 'success'
+        run: sleep 60
+
       - id: deploy
+        if: steps.deploy1.outcome != 'success'
         uses: actions/deploy-pages@v5
 
       # Garde l'historique, et évite la désactivation du cron après 60 jours sans commit.
@@ -92,5 +102,11 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add stats.json
           [ -f stats-rapido.json ] && git add stats-rapido.json || true
-          git diff --cached --quiet || git commit -m "stats $(date -u +%F)"
-          git push
+          git diff --cached --quiet && exit 0
+          git commit -m "stats $(date -u +%F)"
+          # Le dépôt a pu avancer pendant le run (push manuel) : rebase puis nouvel essai.
+          for i in 1 2 3; do
+            git pull --rebase -X theirs && git push && exit 0
+            sleep 10
+          done
+          exit 1

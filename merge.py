@@ -27,6 +27,7 @@ import re
 import sys
 import time
 import unicodedata
+import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
@@ -94,14 +95,41 @@ def synthetic_id(name: str):
 
 
 # --- Téléchargement ------------------------------------------------------------------------
-def fetch(url: str, timeout=120) -> bytes:
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read()
+def fetch(url: str, timeout=120, tries=3, check=None) -> bytes:
+    """Télécharge (gzip décompressé), avec nouvelles tentatives : le panel rate souvent un appel.
+    check(data) doit lever une exception si la réponse est inutilisable (tronquée, vide…)."""
+    for attempt in range(1, tries + 1):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                data = r.read()
+            if data[:2] == b"\x1f\x8b":
+                data = gzip.decompress(data)
+            if check:
+                check(data)
+            return data
+        except Exception as e:
+            client_error = isinstance(e, urllib.error.HTTPError) and 400 <= e.code < 500 and e.code != 429
+            if attempt == tries or client_error:
+                raise
+            wait = 30 * attempt
+            print(f"essai {attempt}/{tries} raté ({e.__class__.__name__}: {e}), nouvel essai dans {wait} s",
+                  file=sys.stderr)
+            time.sleep(wait)
+
+
+def check_json(data: bytes):
+    if not isinstance(json.loads(data), list):
+        raise ValueError("réponse JSON inattendue")
+
+
+def check_xmltv(data: bytes):
+    if not data.rstrip().endswith(b"</tv>"):
+        raise ValueError(f"XMLTV tronqué ({len(data)} octets)")
 
 
 def open_xml(data: bytes):
-    return io.BytesIO(gzip.decompress(data) if data[:2] == b"\x1f\x8b" else data)
+    return io.BytesIO(data)
 
 
 def parse_time(raw: str):
@@ -224,9 +252,9 @@ def main():
     win_end = now + timedelta(hours=int(os.environ.get("WINDOW_AFTER_HOURS", "72")))
 
     # Chaînes du panel → ids appli + index par nom.
-    live = json.loads(fetch(f"{host}/player_api.php?username={user}&password={pwd}&action=get_live_streams"))
+    live = json.loads(fetch(f"{host}/player_api.php?username={user}&password={pwd}&action=get_live_streams", check=check_json))
     cats = {str(c.get("category_id")): c.get("category_name") or ""
-            for c in json.loads(fetch(f"{host}/player_api.php?username={user}&password={pwd}&action=get_live_categories"))}
+            for c in json.loads(fetch(f"{host}/player_api.php?username={user}&password={pwd}&action=get_live_categories", check=check_json))}
     names_by_id = {}                # id appli → nom (pour <display-name>)
     channel_ids = {}                # id minuscule → id appli
     by_name = {}                    # nom normalisé → {ids appli}
@@ -271,7 +299,7 @@ def main():
         label = "panel" if is_panel else url
         ts = time.time()
         try:
-            data = fetch(url, timeout=300)
+            data = fetch(url, timeout=300, check=check_xmltv)
         except Exception as e:  # une source en panne n'empêche pas les suivantes
             stats["sources"].append({"source": label, "erreur": str(e)})
             print(f"{label} : ERREUR {e}", file=sys.stderr)
