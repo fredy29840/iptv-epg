@@ -2,27 +2,27 @@
  "sources": [
   {
    "source": "panel",
-   "programmes": 105905,
-   "chaines": 3902,
+   "programmes": 101884,
+   "chaines": 3780,
    "par_nom": 0,
-   "bouche_trou": 119,
-   "secondes": 7.7
+   "bouche_trou": 117,
+   "secondes": 5.9
   },
   {
    "source": "https://xmltvfr.fr/xmltv/xmltv.xml.gz",
-   "programmes": 26809,
-   "chaines": 216,
-   "par_nom": 254,
-   "bouche_trou": 45,
-   "secondes": 6.5
+   "programmes": 27971,
+   "chaines": 218,
+   "par_nom": 255,
+   "bouche_trou": 44,
+   "secondes": 3.8
   },
   {
    "source": "https://iptv-epg.org/files/epg-fr.xml.gz",
-   "programmes": 4461,
-   "chaines": 60,
-   "par_nom": 175,
-   "bouche_trou": 20,
-   "secondes": 1.7
+   "programmes": 4431,
+   "chaines": 63,
+   "par_nom": 176,
+   "bouche_trou": 21,
+   "secondes": 1.5
   },
   {
    "source": "https://www.open-epg.com/files/france1.xml.gz",
@@ -30,65 +30,65 @@
   },
   {
    "source": "https://epgshare01.online/epgshare01/epg_ripper_FR1.xml.gz",
-   "programmes": 8606,
+   "programmes": 6973,
    "chaines": 78,
-   "par_nom": 293,
-   "bouche_trou": 23,
-   "secondes": 1.6
+   "par_nom": 292,
+   "bouche_trou": 26,
+   "secondes": 1.1
   },
   {
    "source": "https://epgshare01.online/epgshare01/epg_ripper_US2.xml.gz",
-   "programmes": 8375,
+   "programmes": 7004,
    "chaines": 85,
    "par_nom": 262,
    "bouche_trou": 3,
-   "secondes": 3.4
+   "secondes": 2.2
   },
   {
    "source": "https://epgshare01.online/epgshare01/epg_ripper_US_LOCALS1.xml.gz",
-   "programmes": 25001,
+   "programmes": 20945,
    "chaines": 259,
    "par_nom": 908,
    "bouche_trou": 0,
-   "secondes": 23.6
+   "secondes": 13.3
   },
   {
    "source": "https://epgshare01.online/epgshare01/epg_ripper_CA2.xml.gz",
-   "programmes": 2557,
+   "programmes": 2629,
    "chaines": 32,
-   "par_nom": 175,
+   "par_nom": 177,
    "bouche_trou": 11,
-   "secondes": 3.0
+   "secondes": 1.9
   },
   {
    "source": "noms des chaînes",
-   "programmes": 13006,
-   "chaines": 929
+   "programmes": 12432,
+   "chaines": 888
   }
  ],
  "keep_groups": {
   "motif": "^(EU \\| FRANCE|24/7 \\| FRENCH|AF \\| AFRICA CANAL|AM \\| CANADA FRAN|EU \\| BELGIUM|EU \\| SWITZERLAND|VIP \\|)",
-  "ecartees": 4836
+  "ecartees": 4698
  },
- "genere": "20261210093148 +0000",
- "chaines": 672,
- "programmes": 41780,
+ "genere": "20261210213121 +0000",
+ "chaines": 646,
+ "programmes": 39966,
  "fichiers": {
   "epg.xml.gz": {
-   "chaines": 529,
-   "programmes": 32290,
-   "taille_octets": 1689994
+   "chaines": 528,
+   "programmes": 31382,
+   "taille_octets": 1621559
   },
   "epg-am.xml.gz": {
    "chaines": 77,
-   "programmes": 6985,
-   "taille_octets": 367147
+   "programmes": 6487,
+   "taille_octets": 347591
   },
   "epg-vip.xml.gz": {
-   "chaines": 141,
-   "programmes": 2505,
-   "taille_octets": 113152
+   "chaines": 116,
+   "programmes": 2097,
+   "taille_octets": 102277
   }
  },
- "duree_s": 51.0
+ "duree_s": 33.2
 }
