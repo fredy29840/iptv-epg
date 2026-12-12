@@ -2,26 +2,26 @@
  "sources": [
   {
    "source": "panel",
-   "programmes": 107691,
-   "chaines": 3705,
+   "programmes": 127504,
+   "chaines": 3762,
    "par_nom": 0,
-   "bouche_trou": 119,
-   "secondes": 5.9
+   "bouche_trou": 106,
+   "secondes": 7.3
   },
   {
    "source": "https://xmltvfr.fr/xmltv/xmltv.xml.gz",
-   "programmes": 28762,
-   "chaines": 227,
+   "programmes": 28756,
+   "chaines": 226,
    "par_nom": 255,
    "bouche_trou": 43,
-   "secondes": 3.3
+   "secondes": 4.3
   },
   {
    "source": "https://iptv-epg.org/files/epg-fr.xml.gz",
-   "programmes": 4420,
-   "chaines": 62,
+   "programmes": 3978,
+   "chaines": 58,
    "par_nom": 176,
-   "bouche_trou": 30,
+   "bouche_trou": 29,
    "secondes": 1.2
   },
   {
@@ -30,65 +30,65 @@
   },
   {
    "source": "https://epgshare01.online/epgshare01/epg_ripper_FR1.xml.gz",
-   "programmes": 8778,
-   "chaines": 91,
+   "programmes": 6528,
+   "chaines": 89,
    "par_nom": 292,
-   "bouche_trou": 36,
-   "secondes": 0.8
+   "bouche_trou": 35,
+   "secondes": 1.0
   },
   {
    "source": "https://epgshare01.online/epgshare01/epg_ripper_US2.xml.gz",
-   "programmes": 8693,
-   "chaines": 85,
+   "programmes": 8911,
+   "chaines": 84,
    "par_nom": 262,
    "bouche_trou": 2,
-   "secondes": 1.8
+   "secondes": 2.3
   },
   {
    "source": "https://epgshare01.online/epgshare01/epg_ripper_US_LOCALS1.xml.gz",
-   "programmes": 24884,
-   "chaines": 259,
-   "par_nom": 915,
+   "programmes": 25967,
+   "chaines": 260,
+   "par_nom": 912,
    "bouche_trou": 0,
-   "secondes": 11.8
+   "secondes": 15.1
   },
   {
    "source": "https://epgshare01.online/epgshare01/epg_ripper_CA2.xml.gz",
-   "programmes": 2404,
+   "programmes": 2515,
    "chaines": 32,
    "par_nom": 177,
    "bouche_trou": 11,
-   "secondes": 1.8
+   "secondes": 2.0
   },
   {
    "source": "noms des chaînes",
-   "programmes": 12586,
-   "chaines": 899
+   "programmes": 12418,
+   "chaines": 887
   }
  ],
  "keep_groups": {
   "motif": "^(EU \\| FRANCE|24/7 \\| FRENCH|AF \\| AFRICA CANAL|AM \\| CANADA FRAN|EU \\| BELGIUM|EU \\| SWITZERLAND|VIP \\|)",
-  "ecartees": 4650
+  "ecartees": 4684
  },
- "genere": "20261211073617 +0000",
- "chaines": 649,
- "programmes": 41840,
+ "genere": "20261212022535 +0000",
+ "chaines": 655,
+ "programmes": 43153,
  "fichiers": {
   "epg.xml.gz": {
-   "chaines": 530,
-   "programmes": 32515,
-   "taille_octets": 1754031
+   "chaines": 535,
+   "programmes": 33539,
+   "taille_octets": 1821400
   },
   "epg-am.xml.gz": {
    "chaines": 77,
-   "programmes": 7083,
-   "taille_octets": 408718
+   "programmes": 7181,
+   "taille_octets": 383929
   },
   "epg-vip.xml.gz": {
-   "chaines": 117,
-   "programmes": 2242,
-   "taille_octets": 107137
+   "chaines": 116,
+   "programmes": 2433,
+   "taille_octets": 123178
   }
  },
- "duree_s": 30.1
+ "duree_s": 37.7
 }
