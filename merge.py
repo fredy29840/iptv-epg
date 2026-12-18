@@ -36,14 +36,22 @@ from zoneinfo import ZoneInfo
 UA = "VLC/3.0.18 LibVLC/3.0.18"
 # (url, portée) : portée = début du nom de groupe auquel la source est réservée, None = toutes
 # les chaînes. Une source américaine ne doit pas remplir « FR - DISNEY CHANNEL » par son nom.
+MANUAL_ONLY = "manual"
 SOURCES = [
     ("https://xmltvfr.fr/xmltv/xmltv.xml.gz", None),
     ("https://iptv-epg.org/files/epg-fr.xml.gz", None),
-    ("https://www.open-epg.com/files/france1.xml.gz", None),
     ("https://epgshare01.online/epgshare01/epg_ripper_FR1.xml.gz", None),
     ("https://epgshare01.online/epgshare01/epg_ripper_US2.xml.gz", "AM | USA"),
     ("https://epgshare01.online/epgshare01/epg_ripper_US_LOCALS1.xml.gz", "AM | USA"),
     ("https://epgshare01.online/epgshare01/epg_ripper_CA2.xml.gz", "AM | CA"),
+    # Sources étrangères : seulement pour les chaînes de manual.json (TVM3, English Club TV,
+    # Moselle TV, chaînes adultes), jamais par nom — une chaîne homonyme d'un autre pays remplirait le guide.
+    ("https://epgshare01.online/epgshare01/epg_ripper_CH1.xml.gz", MANUAL_ONLY),
+    ("https://epgshare01.online/epgshare01/epg_ripper_LU1.xml.gz", MANUAL_ONLY),
+    # Chaînes « For Adults » (Hustler, Dusk, Private, Redlight, SuperOne, PassieXXX, Erotic 4)
+    ("https://epgshare01.online/epgshare01/epg_ripper_CZ1.xml.gz", MANUAL_ONLY),
+    ("https://epgshare01.online/epgshare01/epg_ripper_NL1.xml.gz", MANUAL_ONLY),
+    ("https://epgshare01.online/epgshare01/epg_ripper_RS1.xml.gz", MANUAL_ONLY),
 ]
 # Un fichier par famille de groupes : la télé n'active que ceux qu'elle regarde.
 OUTPUTS = {"main": "epg.xml.gz", "am": "epg-am.xml.gz", "vip": "epg-vip.xml.gz"}
@@ -277,6 +285,7 @@ def main():
 
     # Chaînes pour adultes : le panel leur colle des tvg-id sans rapport (« beinsports6.qa » sur
     # une chaîne XXX → du Moto2 dans le guide). Aucun programme plutôt qu'un faux.
+    # Seule exception : celles de manual.json, rattachées à la main à une vraie grille.
     no_guide = {cid for cid, gs in groups_by_id.items() if gs <= {"For Adults"}}
 
     def in_scope(cid, scope):
@@ -287,6 +296,7 @@ def main():
     manual_by_source_id = {}        # id source (minuscule) → {ids appli}
     for app_id, src_id in manual.items():
         manual_by_source_id.setdefault(src_id.lower(), set()).add(app_id)
+    no_guide -= set(manual)
 
     programmes = {}                 # id appli → [(start, stop, title, desc)]
     covered, filler = set(), set()
@@ -311,6 +321,8 @@ def main():
                 sid = el.get("id") or ""
                 if is_panel:
                     targets = {channel_ids[sid.lower()]} if sid.lower() in channel_ids else set()
+                elif scope == MANUAL_ONLY:
+                    targets = set(manual_by_source_id.get(sid.lower(), ()))
                 else:
                     targets = set(manual_by_source_id.get(sid.lower(), ()))
                     by_id = channel_ids.get(sid.lower())
@@ -335,7 +347,7 @@ def main():
                     elif names:
                         targets |= names
                         by_name_hits += 1
-                if scope:
+                if scope and scope != MANUAL_ONLY:
                     targets = {t for t in targets if in_scope(t, scope)}
                 if targets:
                     src_to_app[sid] = targets
