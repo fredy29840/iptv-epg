@@ -2,59 +2,59 @@
  "sources": [
   {
    "source": "panel",
-   "programmes": 37726,
+   "programmes": 36709,
    "chaines": 1236,
    "par_nom": 0,
+   "bouche_trou": 33,
+   "secondes": 5.5
+  },
+  {
+   "source": "https://xmltvfr.fr/xmltv/xmltv.xml.gz",
+   "programmes": 22842,
+   "chaines": 174,
+   "par_nom": 146,
    "bouche_trou": 33,
    "secondes": 5.8
   },
   {
-   "source": "https://xmltvfr.fr/xmltv/xmltv.xml.gz",
-   "programmes": 22765,
-   "chaines": 174,
-   "par_nom": 146,
-   "bouche_trou": 33,
-   "secondes": 6.9
-  },
-  {
    "source": "https://iptv-epg.org/files/epg-fr.xml.gz",
-   "programmes": 1751,
-   "chaines": 33,
+   "programmes": 1954,
+   "chaines": 34,
    "par_nom": 121,
    "bouche_trou": 28,
-   "secondes": 1.7
+   "secondes": 1.9
   },
   {
    "source": "https://epgshare01.online/epgshare01/epg_ripper_FR1.xml.gz",
-   "programmes": 822,
+   "programmes": 819,
    "chaines": 22,
    "par_nom": 200,
    "bouche_trou": 17,
-   "secondes": 1.5
+   "secondes": 1.3
   },
   {
    "source": "https://epgshare01.online/epgshare01/epg_ripper_US2.xml.gz",
-   "programmes": 4127,
+   "programmes": 4097,
    "chaines": 47,
    "par_nom": 223,
    "bouche_trou": 3,
-   "secondes": 3.4
+   "secondes": 2.9
   },
   {
    "source": "https://epgshare01.online/epgshare01/epg_ripper_US_LOCALS1.xml.gz",
-   "programmes": 37157,
+   "programmes": 36812,
    "chaines": 370,
    "par_nom": 869,
    "bouche_trou": 1,
-   "secondes": 23.7
+   "secondes": 20.0
   },
   {
    "source": "https://epgshare01.online/epgshare01/epg_ripper_CA2.xml.gz",
-   "programmes": 2385,
+   "programmes": 2408,
    "chaines": 29,
    "par_nom": 167,
    "bouche_trou": 12,
-   "secondes": 3.0
+   "secondes": 2.6
   },
   {
    "source": "https://epgshare01.online/epgshare01/epg_ripper_CH1.xml.gz",
@@ -62,7 +62,7 @@
    "chaines": 3,
    "par_nom": 0,
    "bouche_trou": 0,
-   "secondes": 2.7
+   "secondes": 2.3
   },
   {
    "source": "https://epgshare01.online/epgshare01/epg_ripper_LU1.xml.gz",
@@ -70,23 +70,23 @@
    "chaines": 1,
    "par_nom": 0,
    "bouche_trou": 0,
-   "secondes": 1.0
+   "secondes": 0.9
   },
   {
    "source": "https://epgshare01.online/epgshare01/epg_ripper_CZ1.xml.gz",
-   "programmes": 295,
+   "programmes": 293,
    "chaines": 5,
    "par_nom": 0,
    "bouche_trou": 0,
-   "secondes": 1.9
+   "secondes": 1.7
   },
   {
    "source": "https://epgshare01.online/epgshare01/epg_ripper_NL1.xml.gz",
-   "programmes": 149,
+   "programmes": 148,
    "chaines": 1,
    "par_nom": 0,
    "bouche_trou": 0,
-   "secondes": 0.8
+   "secondes": 0.7
   },
   {
    "source": "https://epgshare01.online/epgshare01/epg_ripper_RS1.xml.gz",
@@ -94,33 +94,41 @@
    "chaines": 1,
    "par_nom": 0,
    "bouche_trou": 0,
-   "secondes": 2.3
+   "secondes": 2.0
+  },
+  {
+   "source": "https://static-cdn.tv.sfr.net/data/epg/gen8/guide_web_{}.json",
+   "programmes": 85,
+   "chaines": 1,
+   "par_nom": 0,
+   "bouche_trou": 0,
+   "secondes": 4.2
   },
   {
    "source": "noms des chaînes",
-   "programmes": 15584,
-   "chaines": 2116
+   "programmes": 15573,
+   "chaines": 2105
   }
  ],
- "genere": "20261218065832 +0000",
- "chaines": 3977,
- "programmes": 123136,
+ "genere": "20261218072700 +0000",
+ "chaines": 3968,
+ "programmes": 122077,
  "fichiers": {
   "epg.xml.gz": {
-   "chaines": 546,
-   "programmes": 29235,
-   "taille_octets": 1577435
+   "chaines": 548,
+   "programmes": 29474,
+   "taille_octets": 1592133
   },
   "epg-am.xml.gz": {
-   "chaines": 3397,
-   "programmes": 91852,
-   "taille_octets": 3424340
+   "chaines": 3386,
+   "programmes": 90566,
+   "taille_octets": 3377206
   },
   "epg-vip.xml.gz": {
    "chaines": 49,
-   "programmes": 2049,
-   "taille_octets": 124740
+   "programmes": 2037,
+   "taille_octets": 123921
   }
  },
- "duree_s": 59.1
+ "duree_s": 55.8
 }
