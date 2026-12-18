@@ -37,6 +37,7 @@ UA = "VLC/3.0.18 LibVLC/3.0.18"
 # (url, portée) : portée = début du nom de groupe auquel la source est réservée, None = toutes
 # les chaînes. Une source américaine ne doit pas remplir « FR - DISNEY CHANNEL » par son nom.
 MANUAL_ONLY = "manual"
+SFR_SOURCE = "https://static-cdn.tv.sfr.net/data/epg/gen8/guide_web_{}.json"
 SOURCES = [
     ("https://xmltvfr.fr/xmltv/xmltv.xml.gz", None),
     ("https://iptv-epg.org/files/epg-fr.xml.gz", None),
@@ -52,6 +53,7 @@ SOURCES = [
     ("https://epgshare01.online/epgshare01/epg_ripper_CZ1.xml.gz", MANUAL_ONLY),
     ("https://epgshare01.online/epgshare01/epg_ripper_NL1.xml.gz", MANUAL_ONLY),
     ("https://epgshare01.online/epgshare01/epg_ripper_RS1.xml.gz", MANUAL_ONLY),
+    (SFR_SOURCE, MANUAL_ONLY),
 ]
 # Un fichier par famille de groupes : la télé n'active que ceux qu'elle regarde.
 OUTPUTS = {"main": "epg.xml.gz", "am": "epg-am.xml.gz", "vip": "epg-vip.xml.gz"}
@@ -134,6 +136,35 @@ def check_json(data: bytes):
 def check_xmltv(data: bytes):
     if not data.rstrip().endswith(b"</tv>"):
         raise ValueError(f"XMLTV tronqué ({len(data)} octets)")
+
+
+# Guide SFR (JSON du site tv.sfr.fr, un fichier par jour) : seule source trouvée pour
+# Public Sénat. Converti en XMLTV pour passer par la même boucle que les autres sources ;
+# ids « sfr.<epg_id> », à rattacher dans manual.json (seulement ceux-là sont gardés).
+
+
+def sfr_xmltv(wanted: set) -> bytes:
+    from xml.sax.saxutils import escape, quoteattr
+    today = datetime.now(ZoneInfo("Europe/Paris")).date()
+    fmt = lambda ms: datetime.fromtimestamp(ms / 1000, timezone.utc).strftime("%Y%m%d%H%M%S +0000")
+    out = ["<tv>"] + [f"<channel id={quoteattr(i)}/>" for i in sorted(wanted)]
+    got = 0
+    for day in (today - timedelta(days=1), today, today + timedelta(days=1)):
+        try:
+            epg = json.loads(fetch(SFR_SOURCE.format(day.strftime("%Y%m%d")), timeout=120)).get("epg") or {}
+        except Exception as e:  # le jour suivant manque souvent tôt le matin
+            print(f"SFR {day} : {e}", file=sys.stderr)
+            continue
+        got += 1
+        for sid in wanted:
+            for p in epg.get(sid.split(".", 1)[1]) or []:
+                if p.get("startDate") and p.get("endDate") and p.get("title"):
+                    out.append(f'<programme start="{fmt(p["startDate"])}" stop="{fmt(p["endDate"])}" '
+                               f'channel={quoteattr(sid)}><title>{escape(p["title"])}</title>'
+                               f'<desc>{escape(p.get("longSynopsis") or "")}</desc></programme>')
+    if not got:
+        raise RuntimeError("aucun jour du guide SFR")
+    return ("\n".join(out) + "</tv>").encode()
 
 
 def open_xml(data: bytes):
@@ -309,7 +340,10 @@ def main():
         label = "panel" if is_panel else url
         ts = time.time()
         try:
-            data = fetch(url, timeout=300, check=check_xmltv)
+            if url == SFR_SOURCE:
+                data = sfr_xmltv({v for v in manual.values() if v.startswith("sfr.")})
+            else:
+                data = fetch(url, timeout=300, check=check_xmltv)
         except Exception as e:  # une source en panne n'empêche pas les suivantes
             stats["sources"].append({"source": label, "erreur": str(e)})
             print(f"{label} : ERREUR {e}", file=sys.stderr)
