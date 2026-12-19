@@ -2,63 +2,63 @@
  "sources": [
   {
    "source": "panel",
-   "programmes": 147109,
-   "chaines": 4061,
+   "programmes": 103716,
+   "chaines": 3960,
    "par_nom": 0,
-   "bouche_trou": 118,
-   "secondes": 7.7
+   "bouche_trou": 114,
+   "secondes": 8.7
   },
   {
    "source": "https://xmltvfr.fr/xmltv/xmltv.xml.gz",
-   "programmes": 35043,
-   "chaines": 288,
+   "programmes": 35919,
+   "chaines": 291,
    "par_nom": 254,
-   "bouche_trou": 64,
-   "secondes": 5.1
+   "bouche_trou": 69,
+   "secondes": 5.0
   },
   {
    "source": "https://iptv-epg.org/files/epg-fr.xml.gz",
-   "programmes": 4230,
-   "chaines": 61,
+   "programmes": 4361,
+   "chaines": 64,
    "par_nom": 176,
-   "bouche_trou": 34,
-   "secondes": 1.4
+   "bouche_trou": 37,
+   "secondes": 1.6
   },
   {
    "source": "https://epgshare01.online/epgshare01/epg_ripper_FR1.xml.gz",
-   "programmes": 7014,
-   "chaines": 90,
+   "programmes": 9028,
+   "chaines": 92,
    "par_nom": 292,
    "bouche_trou": 37,
-   "secondes": 1.1
+   "secondes": 1.2
   },
   {
    "source": "https://epgshare01.online/epgshare01/epg_ripper_US2.xml.gz",
-   "programmes": 8877,
-   "chaines": 85,
+   "programmes": 8448,
+   "chaines": 84,
    "par_nom": 263,
-   "bouche_trou": 3,
-   "secondes": 2.4
+   "bouche_trou": 4,
+   "secondes": 2.5
   },
   {
    "source": "https://epgshare01.online/epgshare01/epg_ripper_US_LOCALS1.xml.gz",
-   "programmes": 26558,
+   "programmes": 25034,
    "chaines": 261,
    "par_nom": 912,
    "bouche_trou": 0,
-   "secondes": 17.2
+   "secondes": 17.1
   },
   {
    "source": "https://epgshare01.online/epgshare01/epg_ripper_CA2.xml.gz",
-   "programmes": 2636,
+   "programmes": 2517,
    "chaines": 32,
    "par_nom": 177,
    "bouche_trou": 11,
-   "secondes": 2.2
+   "secondes": 2.3
   },
   {
    "source": "https://epgshare01.online/epgshare01/epg_ripper_CH1.xml.gz",
-   "programmes": 791,
+   "programmes": 759,
    "chaines": 3,
    "par_nom": 0,
    "bouche_trou": 0,
@@ -66,7 +66,7 @@
   },
   {
    "source": "https://epgshare01.online/epgshare01/epg_ripper_LU1.xml.gz",
-   "programmes": 95,
+   "programmes": 91,
    "chaines": 1,
    "par_nom": 0,
    "bouche_trou": 0,
@@ -74,7 +74,7 @@
   },
   {
    "source": "https://epgshare01.online/epgshare01/epg_ripper_CZ1.xml.gz",
-   "programmes": 215,
+   "programmes": 176,
    "chaines": 5,
    "par_nom": 0,
    "bouche_trou": 0,
@@ -82,7 +82,7 @@
   },
   {
    "source": "https://epgshare01.online/epgshare01/epg_ripper_NL1.xml.gz",
-   "programmes": 149,
+   "programmes": 147,
    "chaines": 1,
    "par_nom": 0,
    "bouche_trou": 0,
@@ -90,7 +90,7 @@
   },
   {
    "source": "https://epgshare01.online/epgshare01/epg_ripper_RS1.xml.gz",
-   "programmes": 46,
+   "programmes": 47,
    "chaines": 1,
    "par_nom": 0,
    "bouche_trou": 0,
@@ -98,7 +98,7 @@
   },
   {
    "source": "https://static-cdn.tv.sfr.net/data/epg/gen8/guide_web_{}.json",
-   "programmes": 98,
+   "programmes": 79,
    "chaines": 1,
    "par_nom": 0,
    "bouche_trou": 0,
@@ -106,33 +106,33 @@
   },
   {
    "source": "noms des chaînes",
-   "programmes": 12390,
-   "chaines": 885
+   "programmes": 12460,
+   "chaines": 890
   }
  ],
  "keep_groups": {
   "motif": "^(EU \\| FRANCE|24/7 \\| FRENCH|AF \\| AFRICA CANAL|AM \\| CANADA FRAN|EU \\| BELGIUM|EU \\| SWITZERLAND|VIP \\|)",
-  "ecartees": 4997
+  "ecartees": 4906
  },
- "genere": "20261219002706 +0000",
- "chaines": 698,
- "programmes": 50193,
+ "genere": "20261219090636 +0000",
+ "chaines": 695,
+ "programmes": 47277,
  "fichiers": {
   "epg.xml.gz": {
-   "chaines": 575,
-   "programmes": 40452,
-   "taille_octets": 2067099
+   "chaines": 572,
+   "programmes": 38278,
+   "taille_octets": 1947013
   },
   "epg-am.xml.gz": {
    "chaines": 78,
-   "programmes": 7213,
-   "taille_octets": 355017
+   "programmes": 6992,
+   "taille_octets": 387241
   },
   "epg-vip.xml.gz": {
-   "chaines": 122,
-   "programmes": 2528,
-   "taille_octets": 148234
+   "chaines": 119,
+   "programmes": 2007,
+   "taille_octets": 111526
   }
  },
- "duree_s": 52.9
+ "duree_s": 54.0
 }
