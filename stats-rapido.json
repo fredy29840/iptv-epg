@@ -2,99 +2,99 @@
  "sources": [
   {
    "source": "panel",
-   "programmes": 144739,
-   "chaines": 4090,
+   "programmes": 104985,
+   "chaines": 4062,
    "par_nom": 0,
-   "bouche_trou": 166,
-   "secondes": 5.6
+   "bouche_trou": 154,
+   "secondes": 7.7
   },
   {
    "source": "https://xmltvfr.fr/xmltv/xmltv.xml.gz",
-   "programmes": 34349,
-   "chaines": 298,
+   "programmes": 34798,
+   "chaines": 300,
    "par_nom": 254,
-   "bouche_trou": 70,
-   "secondes": 4.4
+   "bouche_trou": 66,
+   "secondes": 7.3
   },
   {
    "source": "https://iptv-epg.org/files/epg-fr.xml.gz",
-   "programmes": 10583,
-   "chaines": 164,
+   "programmes": 9519,
+   "chaines": 162,
    "par_nom": 296,
-   "bouche_trou": 41,
-   "secondes": 2.4
+   "bouche_trou": 38,
+   "secondes": 3.6
   },
   {
    "source": "https://epgshare01.online/epgshare01/epg_ripper_FR1.xml.gz",
-   "programmes": 5294,
-   "chaines": 65,
+   "programmes": 7054,
+   "chaines": 61,
    "par_nom": 292,
-   "bouche_trou": 23,
-   "secondes": 0.9
+   "bouche_trou": 16,
+   "secondes": 1.5
   },
   {
    "source": "https://epgshare01.online/epgshare01/epg_ripper_US2.xml.gz",
-   "programmes": 8848,
+   "programmes": 8532,
    "chaines": 84,
    "par_nom": 263,
    "bouche_trou": 2,
-   "secondes": 2.1
+   "secondes": 3.4
   },
   {
    "source": "https://epgshare01.online/epgshare01/epg_ripper_US_LOCALS1.xml.gz",
-   "programmes": 25256,
+   "programmes": 24184,
    "chaines": 261,
    "par_nom": 913,
    "bouche_trou": 0,
-   "secondes": 14.7
+   "secondes": 23.8
   },
   {
    "source": "https://epgshare01.online/epgshare01/epg_ripper_CA2.xml.gz",
-   "programmes": 3089,
+   "programmes": 3021,
    "chaines": 34,
    "par_nom": 177,
    "bouche_trou": 14,
-   "secondes": 1.8
+   "secondes": 3.1
   },
   {
    "source": "https://epgshare01.online/epgshare01/epg_ripper_CH1.xml.gz",
-   "programmes": 787,
+   "programmes": 755,
    "chaines": 3,
    "par_nom": 0,
    "bouche_trou": 0,
-   "secondes": 1.5
+   "secondes": 2.6
   },
   {
    "source": "https://epgshare01.online/epgshare01/epg_ripper_LU1.xml.gz",
-   "programmes": 96,
+   "programmes": 89,
    "chaines": 1,
    "par_nom": 0,
    "bouche_trou": 0,
-   "secondes": 0.6
+   "secondes": 1.0
   },
   {
    "source": "https://epgshare01.online/epgshare01/epg_ripper_CZ1.xml.gz",
-   "programmes": 354,
+   "programmes": 315,
    "chaines": 5,
    "par_nom": 0,
    "bouche_trou": 0,
-   "secondes": 1.6
+   "secondes": 2.6
   },
   {
    "source": "https://epgshare01.online/epgshare01/epg_ripper_NL1.xml.gz",
-   "programmes": 144,
+   "programmes": 129,
    "chaines": 1,
    "par_nom": 0,
    "bouche_trou": 0,
-   "secondes": 0.5
+   "secondes": 0.8
   },
   {
    "source": "https://epgshare01.online/epgshare01/epg_ripper_RS1.xml.gz",
-   "programmes": 46,
+   "programmes": 47,
    "chaines": 1,
    "par_nom": 0,
    "bouche_trou": 0,
-   "secondes": 1.5
+   "secondes": 2.5
   },
   {
    "source": "https://static-cdn.tv.sfr.net/data/epg/gen8/guide_web_{}.json",
@@ -102,37 +102,37 @@
    "chaines": 0,
    "par_nom": 0,
    "bouche_trou": 0,
-   "secondes": 3.4
+   "secondes": 3.3
   },
   {
    "source": "noms des chaînes",
-   "programmes": 11284,
-   "chaines": 806
+   "programmes": 11270,
+   "chaines": 805
   }
  ],
  "keep_groups": {
   "motif": "^(EU \\| FRANCE|24/7 \\| FRENCH|AF \\| AFRICA CANAL|AM \\| CANADA FRAN|EU \\| BELGIUM|EU \\| SWITZERLAND|VIP \\|)",
-  "ecartees": 5016
+  "ecartees": 4989
  },
- "genere": "20261226011002 +0000",
+ "genere": "20261226095041 +0000",
  "chaines": 704,
- "programmes": 48080,
+ "programmes": 44681,
  "fichiers": {
   "epg.xml.gz": {
    "chaines": 585,
-   "programmes": 39060,
-   "taille_octets": 2020782
+   "programmes": 36637,
+   "taille_octets": 1849162
   },
   "epg-am.xml.gz": {
    "chaines": 77,
-   "programmes": 6578,
-   "taille_octets": 284922
+   "programmes": 6035,
+   "taille_octets": 264795
   },
   "epg-vip.xml.gz": {
    "chaines": 120,
-   "programmes": 2442,
-   "taille_octets": 139689
+   "programmes": 2009,
+   "taille_octets": 108197
   }
  },
- "duree_s": 43.9
+ "duree_s": 66.8
 }
