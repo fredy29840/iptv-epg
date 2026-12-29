@@ -2,137 +2,137 @@
  "sources": [
   {
    "source": "panel",
-   "programmes": 101137,
-   "chaines": 3979,
+   "programmes": 108790,
+   "chaines": 4024,
    "par_nom": 0,
-   "bouche_trou": 161,
-   "secondes": 7.4
+   "bouche_trou": 153,
+   "secondes": 7.9
   },
   {
    "source": "https://xmltvfr.fr/xmltv/xmltv.xml.gz",
-   "programmes": 35442,
-   "chaines": 299,
+   "programmes": 35244,
+   "chaines": 302,
    "par_nom": 254,
-   "bouche_trou": 73,
-   "secondes": 5.4
+   "bouche_trou": 71,
+   "secondes": 6.4
   },
   {
    "source": "https://iptv-epg.org/files/epg-fr.xml.gz",
-   "programmes": 4159,
-   "chaines": 68,
+   "programmes": 4059,
+   "chaines": 66,
    "par_nom": 148,
-   "bouche_trou": 44,
-   "secondes": 1.4
-  },
-  {
-   "source": "https://epgshare01.online/epgshare01/epg_ripper_FR1.xml.gz",
-   "programmes": 9138,
-   "chaines": 89,
-   "par_nom": 292,
-   "bouche_trou": 36,
-   "secondes": 1.1
-  },
-  {
-   "source": "https://epgshare01.online/epgshare01/epg_ripper_US2.xml.gz",
-   "programmes": 8392,
-   "chaines": 87,
-   "par_nom": 263,
-   "bouche_trou": 6,
-   "secondes": 2.5
-  },
-  {
-   "source": "https://epgshare01.online/epgshare01/epg_ripper_US_LOCALS1.xml.gz",
-   "programmes": 25181,
-   "chaines": 261,
-   "par_nom": 912,
-   "bouche_trou": 0,
-   "secondes": 17.5
-  },
-  {
-   "source": "https://epgshare01.online/epgshare01/epg_ripper_CA2.xml.gz",
-   "programmes": 3206,
-   "chaines": 34,
-   "par_nom": 177,
-   "bouche_trou": 12,
-   "secondes": 2.3
-  },
-  {
-   "source": "https://epgshare01.online/epgshare01/epg_ripper_CH1.xml.gz",
-   "programmes": 747,
-   "chaines": 3,
-   "par_nom": 0,
-   "bouche_trou": 0,
+   "bouche_trou": 42,
    "secondes": 1.9
   },
   {
-   "source": "https://epgshare01.online/epgshare01/epg_ripper_LU1.xml.gz",
-   "programmes": 87,
-   "chaines": 1,
-   "par_nom": 0,
-   "bouche_trou": 0,
-   "secondes": 0.8
+   "source": "https://epgshare01.online/epgshare01/epg_ripper_FR1.xml.gz",
+   "programmes": 7156,
+   "chaines": 86,
+   "par_nom": 292,
+   "bouche_trou": 34,
+   "secondes": 1.3
   },
   {
-   "source": "https://epgshare01.online/epgshare01/epg_ripper_CZ1.xml.gz",
-   "programmes": 312,
-   "chaines": 5,
+   "source": "https://epgshare01.online/epgshare01/epg_ripper_US2.xml.gz",
+   "programmes": 6939,
+   "chaines": 84,
+   "par_nom": 263,
+   "bouche_trou": 6,
+   "secondes": 2.9
+  },
+  {
+   "source": "https://epgshare01.online/epgshare01/epg_ripper_US_LOCALS1.xml.gz",
+   "programmes": 21532,
+   "chaines": 261,
+   "par_nom": 912,
+   "bouche_trou": 0,
+   "secondes": 20.5
+  },
+  {
+   "source": "https://epgshare01.online/epgshare01/epg_ripper_CA2.xml.gz",
+   "programmes": 3403,
+   "chaines": 35,
+   "par_nom": 177,
+   "bouche_trou": 13,
+   "secondes": 2.7
+  },
+  {
+   "source": "https://epgshare01.online/epgshare01/epg_ripper_CH1.xml.gz",
+   "programmes": 598,
+   "chaines": 3,
    "par_nom": 0,
    "bouche_trou": 0,
    "secondes": 2.2
   },
   {
-   "source": "https://epgshare01.online/epgshare01/epg_ripper_NL1.xml.gz",
-   "programmes": 146,
+   "source": "https://epgshare01.online/epgshare01/epg_ripper_LU1.xml.gz",
+   "programmes": 97,
    "chaines": 1,
    "par_nom": 0,
    "bouche_trou": 0,
-   "secondes": 0.6
+   "secondes": 0.9
+  },
+  {
+   "source": "https://epgshare01.online/epgshare01/epg_ripper_CZ1.xml.gz",
+   "programmes": 369,
+   "chaines": 5,
+   "par_nom": 0,
+   "bouche_trou": 0,
+   "secondes": 2.5
+  },
+  {
+   "source": "https://epgshare01.online/epgshare01/epg_ripper_NL1.xml.gz",
+   "programmes": 147,
+   "chaines": 1,
+   "par_nom": 0,
+   "bouche_trou": 0,
+   "secondes": 0.7
   },
   {
    "source": "https://epgshare01.online/epgshare01/epg_ripper_RS1.xml.gz",
-   "programmes": 38,
+   "programmes": 31,
    "chaines": 1,
    "par_nom": 0,
    "bouche_trou": 0,
-   "secondes": 1.5
+   "secondes": 1.9
   },
   {
    "source": "https://static-cdn.tv.sfr.net/data/epg/gen8/guide_web_{}.json",
-   "programmes": 79,
+   "programmes": 55,
    "chaines": 1,
    "par_nom": 0,
    "bouche_trou": 0,
-   "secondes": 3.3
+   "secondes": 4.5
   },
   {
    "source": "noms des chaînes",
-   "programmes": 12782,
-   "chaines": 913
+   "programmes": 12474,
+   "chaines": 891
   }
  ],
  "keep_groups": {
   "motif": "^(EU \\| FRANCE|24/7 \\| FRENCH|AF \\| AFRICA CANAL|AM \\| CANADA FRAN|EU \\| BELGIUM|EU \\| SWITZERLAND|VIP \\|)",
-  "ecartees": 4951
+  "ecartees": 4971
  },
- "genere": "20261229105122 +0000",
+ "genere": "20261229214948 +0000",
  "chaines": 698,
- "programmes": 44605,
+ "programmes": 43681,
  "fichiers": {
   "epg.xml.gz": {
    "chaines": 577,
-   "programmes": 36537,
-   "taille_octets": 1729544
+   "programmes": 35783,
+   "taille_octets": 1697964
   },
   "epg-am.xml.gz": {
    "chaines": 78,
-   "programmes": 6048,
-   "taille_octets": 258245
+   "programmes": 5672,
+   "taille_octets": 249323
   },
   "epg-vip.xml.gz": {
    "chaines": 122,
-   "programmes": 2020,
-   "taille_octets": 93544
+   "programmes": 2226,
+   "taille_octets": 100127
   }
  },
- "duree_s": 51.2
+ "duree_s": 60.2
 }
